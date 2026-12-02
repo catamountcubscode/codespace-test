@@ -10,20 +10,20 @@ You need a free GitHub account (https://github.com/signup). Sign in, then:
 
 1. At the top of this page, click **Use this template** → **Create a new repository**. Keep yourself as the owner, give it any name (for example `catcubscode`), and click **Create repository**.
 2. In your new repository, click the green **Code** button → **Codespaces** tab → **Create codespace on main**. The first start takes a couple of minutes while it installs everything.
-3. When the editor opens, run these four checks:
+3. When the editor opens, VS Code asks "Do you trust the authors of the files in this folder?" Click **Trust Folder & Continue**, which turns on the terminal, Python and Copilot.
+4. Then run these three checks:
    - **Packages:** open the terminal (**Terminal → New Terminal** if it isn't already open) and run
      ```
      python setup-check/check_setup.py
      ```
      You should see `All set!`
-   - **Notebook:** open `setup-check/notebook.ipynb` and run each cell. Choose **Python 3.12** if it asks for a kernel.
    - **Web app:** in the terminal, run
      ```
      streamlit run setup-check/app.py
      ```
-     The app opens in a new browser tab. If it doesn't, open the **Ports** tab next to the terminal and click the globe icon on port 8501. Type your name to make sure it responds, then press **Ctrl+C** in the terminal to stop it.
-   - **Copilot:** open Copilot Chat (chat icon in the sidebar) and try the prompt at the end of the notebook. Your AI credits reset on December 1, so please don't use Copilot between December 1 and the event.
-4. **Stop your codespace** when you're done. Go to https://github.com/codespaces, click **…** next to it, and choose **Stop codespace**. Stopped codespaces don't use your free hours. GitHub deletes a codespace that has been stopped for 30 days, but that's fine: your repository stays, and you can make a new codespace from it on event day.
+     The app opens in a new browser tab. If your browser blocks it, click **Retry**, or allow pop-ups for the site. If no tab opens at all, open the **Ports** tab next to the terminal and click the globe icon on port 8501. Type your name to make sure it responds, then press **Ctrl+C** in the terminal to stop it.
+   - **Copilot:** open Copilot Chat (chat icon in the sidebar) and ask: *What does setup-check/app.py do?* If Copilot answers, you're all set. Your AI credits reset on December 1, so please don't use Copilot between December 1 and the event.
+5. **Stop your codespace** when you're done. Go to https://github.com/codespaces, click **…** next to it, and choose **Stop codespace**. Stopped codespaces don't use your free hours. GitHub deletes a codespace that has been stopped for 30 days, but that's fine: your repository stays, and you can make a new codespace from it on event day.
 
 Something didn't work? If you're on a school-issued Chromebook or a device with parental controls, the network may be blocking Codespaces. See "Before the event" on the event page for instructions to share with your school's IT staff. Still stuck? Email Computer.Science@uvm.edu.
 
@@ -33,15 +33,15 @@ Something didn't work? If you're on a school-issued Chromebook or a device with 
 2. When the challenges are revealed, you'll get the challenge folders, each with data and starter code. Follow the instructions given at the event to add them to your codespace.
 3. Pick one challenge and start building!
 
-**On a team of two?** Share one repository. The owner goes to **Settings → Collaborators** and adds their partner, who accepts the invitation and creates their own codespace from that repository. Use the **Source Control** icon in the sidebar to commit and sync so you each get the other's changes. Both of you should still do the setup check with your own account beforehand.
+**On a team of two?** Work together on one computer, in one codespace. Both of you should still do the setup check with your own GitHub account beforehand.
 
 ## What's inside
 
 | Path | What it is |
 |---|---|
-| `.devcontainer/` | Sets up the codespace: Python 3.12, the packages below, Streamlit settings, and the Python, Jupyter and Copilot extensions |
-| `requirements.txt` | Python packages: pandas, NumPy, Matplotlib, scikit-learn, Streamlit, plus ipykernel for notebooks |
-| `setup-check/` | The setup tests above: a check script, a notebook and a small Streamlit app |
+| `.devcontainer/` | Sets up the codespace: Python 3.12, the packages below, Streamlit settings, and and the Python and Copilot extensions |
+| `requirements.txt` | Python packages: pandas and NumPy for data, Matplotlib and Plotly for charts, Folium for maps, and Streamlit for web apps |
+| `setup-check/` | The setup tests above: a check script and a small Streamlit app |
 | `challenges/` | Empty until event day |
 
 ---

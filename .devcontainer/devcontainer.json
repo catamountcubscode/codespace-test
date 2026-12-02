@@ -30,13 +30,11 @@
     "vscode": {
       "extensions": [
         "ms-python.python",
-        "ms-toolsai.jupyter",
         "GitHub.copilot",
         "GitHub.copilot-chat"
       ],
       "settings": {
         "python.defaultInterpreterPath": "/usr/local/bin/python",
-        "jupyter.askForKernelRestart": false,
         "workbench.startupEditor": "none",
         "files.autoSave": "afterDelay"
       }

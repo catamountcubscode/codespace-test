@@ -2,27 +2,38 @@
 
 Run it from the terminal:  python setup-check/check_setup.py
 """
-import importlib
+import importlib.util
 import sys
+from importlib.metadata import PackageNotFoundError, version
 
-PACKAGES = ["pandas", "numpy", "matplotlib", "sklearn", "streamlit", "ipykernel"]
+# (name to import, name of the installed package)
+PACKAGES = [
+    ("pandas", "pandas"),
+    ("numpy", "numpy"),
+    ("matplotlib", "matplotlib"),
+    ("plotly", "plotly"),
+    ("folium", "folium"),
+    ("streamlit", "streamlit"),
+    ("streamlit_folium", "streamlit-folium"),
+]
 
 
 def main():
     print(f"Python {sys.version.split()[0]}")
     missing = []
-    for name in PACKAGES:
+    for module, package in PACKAGES:
         try:
-            module = importlib.import_module(name)
-            print(f"  OK  {name} {getattr(module, '__version__', '')}")
-        except ImportError:
-            print(f"  --  {name} is missing")
-            missing.append(name)
+            if importlib.util.find_spec(module) is None:
+                raise PackageNotFoundError(package)
+            print(f"  OK  {module} {version(package)}")
+        except PackageNotFoundError:
+            print(f"  --  {module} is missing")
+            missing.append(module)
 
     if missing:
         print("\nSome packages are missing. Run:  pip install --user -r requirements.txt")
         sys.exit(1)
-    print("\nAll set! Next, try the notebook and the Streamlit app (see README.md).")
+    print("\nAll set! Next, try the Streamlit app and Copilot Chat (see README.md).")
 
 
 if __name__ == "__main__":
